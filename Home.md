@@ -19,7 +19,7 @@ Please keep in mind, that for the security reasons the authorization won't be pe
 First and most important, you'll need to get a Consumer Key from SoundCloud. If you haven't got one already, just register an app on the [[SoundCloud Apps|http://soundloud.com/you/apps/new]] page.
 
 <h2 id="quick-start">Quick start</h2>
-Copy the jquery.sc.api.js to your app and add it to your HTML code (preferably at the end of the @body@ tag)
+Copy the jquery.sc.api.js to your app and add it to your HTML code (preferably at the end of the `body` tag)
     <script type="text/javascript" charset="utf-8" src="scripts/jquery.sc.api.js"></script>
 then, just add this line it in the external or inline script:
     var api = $.sc.api(put your Consumer key here);
@@ -45,35 +45,54 @@ Example:
       }
     });
 
-debug Boolean (default: true)
+**debug** *Boolean* (default: true)
+
 if enabled, it will print most of errors into your browser's console.
 
-useSandbox Boolean (default: false)
+
+**useSandbox** *Boolean* (default: false)
+
 if enabled, will use the sandbox-soundcloud.com instead of the main soundcloud.com. set it to true, if you're still working on your code, revert to false for the live deploy.
 
-redirect String (default: window.location.href.replace(/(\?|#).*$/, ''))
+
+**redirect** *String* (default: window.location.href.replace(/(\?|#).*$/, ''))
+
 redirect after authorization, default is your current page url(with all parameters and hash fragments stripped)
 
-container DOMNode/jQuery Object (default: $('<div id="sc-container"></div>'))
+
+**container** *DOMNode/jQuery* Object (default: $('#sc-container'))
+
 the DOM node where the authorization link and status is displayed
 
-authRequired Boolean (default: true)
+
+**authRequired** *Boolean* (default: true)
+
 you can disable the authorization flow altogether if you plan to only read the public resources using the wrapper [[methods|#methods]].
 
-reAuthorize Boolean (default: true)
+
+**reAuthorize** *Boolean* (default: true)
+
 if enabled, it will try to automatically re-authorize on expired token
 
-onNonAuth Function (args: connectUrl, container)
+**onNonAuth** *Function* (args: connectUrl, container)
+
 called when no valid token is found, here you can prompt the user to authorize your app. per default it will generate a link to authorization page in the container.
 
-onAuthSuccess Function (args: user, container) { 
+
+**onAuthSuccess** *Function* (args: user, container) { 
+
 called when valid token is detected, per default it will generate a login text with a username in the container.
 
-onAuthDeny Function (args: error)
+
+**onAuthDeny** *Function* (args: error)
+
 called when user denied the authorization, e.g. you can show a warning or notice then
 
-onApiError Function (args: error)
+
+**onApiError** *Function* (args: error)
+
 called when the wrapper gets an error from the SoundCloud API, e.g. when your token has expired, etc.
+
 
 <h2 id="events">Events</h2>
 Custom events get triggered on most of the activity. The events dictionary is available as an object $.sc.api.events you can bind to them like this:
@@ -87,14 +106,15 @@ Custom events get triggered on most of the activity. The events dictionary is av
     });
 
 The following events are available:
-$.sc.api.events.AuthSuccess
-$.sc.api.events.AuthSuccess
-$.sc.api.events.AuthDenied
-$.sc.api.events.AuthError
-$.sc.api.events.NonAuth
-$.sc.api.events.ApiCall
-$.sc.api.events.ApiError
-$.sc.api.events.UnSupported
+
+* $.sc.api.events.AuthSuccess
+* $.sc.api.events.AuthSuccess
+* $.sc.api.events.AuthDenied
+* $.sc.api.events.AuthError
+* $.sc.api.events.NonAuth
+* $.sc.api.events.ApiCall
+* $.sc.api.events.ApiError
+* $.sc.api.events.UnSupported
 
 
 
@@ -111,28 +131,28 @@ Example:
       });
     });
 
-isAuthorized Boolean
+**isAuthorized** *Boolean*
 returns if the user has successfully authorized your app. Please keep in mind, that it doesn't guarantee that the token is still valid!
 
-supported Boolean
+**supported** *Boolean*
 returns false, if the browser isn't supported
 
-authorize Function
+**authorize** *Function*
 will force the authorization immediately, useful e.g. when the SoundCloud API is required for certain features in your app. Please note: you should never force the user to authorize on the page load, please make sure they know why they should do it first!
 
-logout Function
+**logout** *Function*
 will destroy the authorization by removing the token reference
 
-get Function (args: resource, [data], callback)
+**get** *Function (args: resource, [data], callback)*
 do a GET request to the API, on success it will execute the callback, with the returned data as first argument
 
-post Function (args: resource, [data], callback)
+**post** *Function (args: resource, [data], callback)*
 do a POST request to the API, on success it will execute the callback, with the returned data as first argument
 
-put Function (args: resource, [data], callback)
+**put** *Function (args: resource, [data], callback)*
 do a PUT request to the API, on success it will execute the callback, with the returned data as first argument
 
-delete Function (args: resource, [data], callback)
+**delete** *Function (args: resource, [data], callback)*
 do a DELETE request to the API, on success it will execute the callback, with the returned data as first argument
 
 
