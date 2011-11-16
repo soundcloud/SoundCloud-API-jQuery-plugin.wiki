@@ -16,7 +16,7 @@ Firefox 3+, Safari 3+, Google Chrome, Opera 10, Internet Explorer 8.
 Please keep in mind, that for the security reasons the authorization won't be permanent. The authorization token will be valid for one hour. After that you'll need to authorize the app again.
 
 <h2 id="api-key">Consumer key</h2>
-First and most important, you'll need to get a Consumer Key from SoundCloud. If you haven't got one already, just register an app on the [[SoundCloud Apps|http://soundloud.com/you/apps/new]] page.
+First and most important, you'll need to get a Consumer Key from SoundCloud. If you haven't got one already, just register an app on the [[SoundCloud Apps|http://soundcloud.com/you/apps/new]] page.
 
 <h2 id="quick-start">Quick start</h2>
 Copy the jquery.sc.api.js to your app and add it to your HTML code (preferably at the end of the `body` tag)
