@@ -1,12 +1,13 @@
 <h2 id="t-o-c">Table of contents</h2>
-* [[Introduction|#introduction]]
-* [[Consumer key|#api-key]]
-* [[Quick start|#quick-start]]
-* [[Settings|#settings]]
-* [[Events|#events]]
-* [[Methods|#methods]]
-* [[Licensing|#licensing]]
+* [Introduction](#introduction)
+* [Consumer key](#api-key)
+* [Quick start](#quick-start)
+* [Settings](#settings)
+* [Events](#events)
+* [Methods](#methods)
+* [Licensing](#licensing)
 
+<a name="introduction"></a>
 <h2 id="introduction">Introduction</h2>
 This plugin allows you to integrate the SoundCloud data in your JavaScript based web apps in an easy an convenient way. It's been enabled by oAuth2 authentication framework, you can read more about it here an in the SoundCloud API docs. The API plugin automates the authorization flow, gives you the methods to write and read data to and from SoundCloud, and signals it's progress using jQuery custom plugins.
 
@@ -15,9 +16,11 @@ Firefox 3+, Safari 3+, Google Chrome, Opera 10, Internet Explorer 8.
 
 Please keep in mind, that for the security reasons the authorization won't be permanent. The authorization token will be valid for one hour. After that you'll need to authorize the app again.
 
+<a name="api-key"></a>
 <h2 id="api-key">Consumer key</h2>
 First and most important, you'll need to get a Consumer Key from SoundCloud. If you haven't got one already, just register an app on the [[SoundCloud Apps|http://soundcloud.com/you/apps/new]] page.
 
+<a name="quick-start"></a>
 <h2 id="quick-start">Quick start</h2>
 Copy the jquery.sc.api.js to your app and add it to your HTML code (preferably at the end of the `body` tag)
     <script type="text/javascript" charset="utf-8" src="scripts/jquery.sc.api.js"></script>
@@ -30,7 +33,7 @@ If you click on the 'Authorize' link, you'll be taken to SoundCloud Connect page
 
 That's it, you have successfully connected to SoundCloud API via oAuth2.
 
-
+<a name="settings"></a>
 <h2 id="settings">Settings</h2>
 There are certain default methods and settings that you can override while initializing the API wrapper. You can pass these settings as argument to the main plugin method.
 Example:
@@ -93,7 +96,7 @@ called when user denied the authorization, e.g. you can show a warning or notice
 
 called when the wrapper gets an error from the SoundCloud API, e.g. when your token has expired, etc.
 
-
+<a name="events"></a>
 <h2 id="events">Events</h2>
 Custom events get triggered on most of the activity. The events dictionary is available as an object $.sc.api.events you can bind to them like this:
 
@@ -117,7 +120,7 @@ The following events are available:
 * $.sc.api.events.UnSupported
 
 
-
+<a name="methods"></a>
 <h2 id="methods">Methods</h2>
 When you initialize the wrapper, it will return an object with a few available methods and properties.
 Example:
@@ -155,7 +158,7 @@ do a PUT request to the API, on success it will execute the callback, with the r
 **delete** *Function (args: resource, [data], callback)*
 do a DELETE request to the API, on success it will execute the callback, with the returned data as first argument
 
-
+<a name="licensing"></a>
 <h2 id="licensing">Licensing</h2>
 
 The project is published under an MIT license:
