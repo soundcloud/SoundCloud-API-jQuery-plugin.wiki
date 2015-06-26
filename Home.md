@@ -1,6 +1,6 @@
 <h2 id="t-o-c">Table of contents</h2>
 * [Introduction](#introduction)
-* [Consumer key](#api-key)
+* [Client ID](#api-key)
 * [Quick start](#quick-start)
 * [Settings](#settings)
 * [Events](#events)
@@ -17,17 +17,24 @@ Firefox 3+, Safari 3+, Google Chrome, Opera 10, Internet Explorer 8.
 Please keep in mind, that for the security reasons the authorization won't be permanent. The authorization token will be valid for one hour. After that you'll need to authorize the app again.
 
 <a name="api-key"></a>
-<h2 id="api-key">Consumer key</h2>
-First and most important, you'll need to get a Consumer Key from SoundCloud. If you haven't got one already, just register an app on the [[SoundCloud Apps|http://soundcloud.com/you/apps/new]] page.
+<h2 id="api-key">Client ID</h2>
+First and most important, you'll need to get a Client ID from SoundCloud. If you haven't got one already, just register an app on the [[SoundCloud Apps|http://soundcloud.com/you/apps/new]] page.
 
 <a name="quick-start"></a>
 <h2 id="quick-start">Quick start</h2>
 Copy the jquery.sc.api.js to your app and add it to your HTML code (preferably at the end of the `body` tag)
-    <script type="text/javascript" charset="utf-8" src="scripts/jquery.sc.api.js"></script>
-then, just add this line it in the external or inline script:
-    var api = $.sc.api(put your Consumer key here);
 
-Now, if you reload your page in the browser, you should see an 'Authorize' link at the top of the page. (If you don't, check if the path to the plugin file is correct and the Consumer key is right).
+```html
+<script type="text/javascript" charset="utf-8" src="scripts/jquery.sc.api.js"></script>
+```
+
+then, just add this line it in the external or inline script:
+
+```javascript
+var api = $.sc.api('Enter your Client ID here');
+```
+
+Now, if you reload your page in the browser, you should see an 'Authorize' link at the top of the page. (If you don't, check if the path to the plugin file is correct and the Client ID is right).
 
 If you click on the 'Authorize' link, you'll be taken to SoundCloud Connect page, where you'll have to confirm the app, so it can access your SoundCloud account. After successful confirmation you'll be redirected back to your page, and you'll see your username at the top of the page.
 
@@ -37,16 +44,19 @@ That's it, you have successfully connected to SoundCloud API via oAuth2.
 <h2 id="settings">Settings</h2>
 There are certain default methods and settings that you can override while initializing the API wrapper. You can pass these settings as argument to the main plugin method.
 Example:
-    var api = $.sc.api(put your Consumer key here, {
-      useSandbox: true,
-      container: $('#my-login-container'),
-      onNonAuth: function(connectUrl, container){
-        alert('please authorize at ' +  connectUrl + '!');
-      },
-      onAuthSuccess: function(user, container){
-        $('#my-login-container').text('You are ' + user.username + ' on SoundCloud!');
-      }
-    });
+
+```javascript
+var api = $.sc.api('Enter your Client ID here', {
+  useSandbox: true,
+  container: $('#my-login-container'),
+  onNonAuth: function(connectUrl, container){
+    alert('please authorize at ' +  connectUrl + '!');
+  },
+  onAuthSuccess: function(user, container){
+    $('#my-login-container').text('You are ' + user.username + ' on SoundCloud!');
+  }
+});
+```
 
 **debug** *Boolean* (default: true)
 
@@ -100,13 +110,15 @@ called when the wrapper gets an error from the SoundCloud API, e.g. when your to
 <h2 id="events">Events</h2>
 Custom events get triggered on most of the activity. The events dictionary is available as an object $.sc.api.events you can bind to them like this:
 
-    $(document).bind($.sc.api.events.AuthSuccess, function(event) {
-      var user = event.user;
-      // call the api method
-      api.get('/me/tracks', function(data) {
-        console.log('and here are your tracks', data);
-      });
-    });
+```javascript
+$(document).bind($.sc.api.events.AuthSuccess, function(event) {
+  var user = event.user;
+  // call the api method
+  api.get('/me/tracks', function(data) {
+    console.log('and here are your tracks', data);
+  });
+});
+```
 
 The following events are available:
 
@@ -124,15 +136,18 @@ The following events are available:
 <h2 id="methods">Methods</h2>
 When you initialize the wrapper, it will return an object with a few available methods and properties.
 Example:
-    var api = $.sc.api(put your Consumer key here);
-    // wait for the API to be available
-    $(document).bind($.sc.api.events.AuthSuccess, function(event) {
-      var user = event.user;
-      // call the api method
-      api.get('/me/tracks', function(data) {
-        console.log('and here are your tracks', data);
-      });
-    });
+
+```javascript
+var api = $.sc.api('Enter your Client ID here');
+// wait for the API to be available
+$(document).bind($.sc.api.events.AuthSuccess, function(event) {
+  var user = event.user;
+  // call the api method
+  api.get('/me/tracks', function(data) {
+    console.log('and here are your tracks', data);
+  });
+});
+```
 
 **isAuthorized** *Boolean*
 returns if the user has successfully authorized your app. Please keep in mind, that it doesn't guarantee that the token is still valid!
